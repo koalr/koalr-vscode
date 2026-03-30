@@ -1,0 +1,81 @@
+{
+  "name": "koalr-vscode",
+  "displayName": "Koalr — Deployment Risk",
+  "description": "See your PR deployment risk score without leaving VS Code. 36 signals, real-time status bar, blocks risky merges.",
+  "version": "0.1.0",
+  "publisher": "koalr",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/koalr/koalr-vscode"
+  },
+  "homepage": "https://koalr.com",
+  "bugs": {
+    "url": "https://koalr.com/support"
+  },
+  "keywords": [
+    "deployment risk",
+    "PR risk",
+    "code review",
+    "DORA metrics",
+    "engineering metrics",
+    "devops",
+    "pull request",
+    "deployment intelligence"
+  ],
+  "galleryBanner": {
+    "color": "#09090b",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "koalr.checkPrRisk",
+        "title": "Koalr: Check PR Risk"
+      },
+      {
+        "command": "koalr.setApiKey",
+        "title": "Koalr: Set API Key"
+      }
+    ],
+    "configuration": {
+      "title": "Koalr",
+      "properties": {
+        "koalr.apiUrl": {
+          "type": "string",
+          "default": "https://api.koalr.com",
+          "description": "Koalr API base URL",
+          "scope": "machine",
+          "markdownDescription": "Koalr API base URL. Set at user level — workspace settings cannot override this to prevent API key exfiltration via malicious `.vscode/settings.json`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "compile": "tsc --noEmit",
+    "watch": "node esbuild.mjs --watch",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "prepublish": "node esbuild.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
